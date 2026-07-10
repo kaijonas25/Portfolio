@@ -1,0 +1,164 @@
+body {
+  margin: 0;
+  background-color: grey;
+}
+
+.clickerContainer {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Goblin image */
+.gobinbutton {
+  width: 700px;
+  cursor: pointer;
+  margin-bottom: 100px;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.gobinbutton:hover {
+  transform: scale(1.15);
+}
+
+.gobinbutton:active {
+  transform: scale(0.9);
+}
+
+/* Click text */
+.clicksui {
+  font-size: 75px;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  margin: 0;
+}
+
+.smallText {
+  font-size: 35px;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  margin: 0;
+}
+
+/* Shop button */
+.shopButton {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 3;
+  padding: 10px 20px;
+  font-size: 20px;
+  cursor: pointer;
+  margin-left: 25px;
+}
+
+/* Rotate button */
+.rotateButton {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 3;
+  padding: 10px 20px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Music button */
+.musicButton {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 3;
+  padding: 10px 20px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Reset button */
+.resetButton {
+  position: fixed;
+  top: 140px;
+  right: 20px;
+  z-index: 3;
+  padding: 10px 20px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Sidebar shop */
+.shopSidebar {
+  position: fixed;
+  top: 0;
+  left: -300px;
+  width: 300px;
+  height: 100vh;
+  background-color: #222;
+  color: white;
+  transition: left 0.3s ease;
+  padding: 20px;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.shopSidebar.open {
+  left: 0;
+}
+
+/* Upgrade buttons */
+.shopSidebar .testbutton {
+  width: 240px;
+  height: 120px;
+  font-size: 18px;
+  padding: 10px;
+  margin-top: 60px;
+  background-color: rgb(5, 70, 1);
+  color: white;
+  border: 3px solid black;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.shopSidebar .testbutton:hover {
+  background-color: rgb(8, 100, 2);
+  transform: scale(1.05);
+}
+
+/* Rotation animation */
+.rotating {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    rotate: 0deg;
+  }
+
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Goblin click particles */
+.goblinParticle {
+  position: fixed;
+  width: 60px;
+  height: auto;
+  pointer-events: none;
+  z-index: 10;
+  animation: particleFly 0.8s ease-out forwards;
+}
+
+@keyframes particleFly {
+  from {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+
+  to {
+    transform: translate(var(--moveX), var(--moveY)) scale(0);
+    opacity: 0;
+  }
+}

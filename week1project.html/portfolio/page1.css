@@ -1,0 +1,50 @@
+
+body {
+  background-color: black;
+  background-image: url("images/feild.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: rgb(0, 0, 0);
+}
+
+.navbar-brand {
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  font-size: 50px;
+}
+
+.ronaldoimage {
+  width: 255px;
+  height: auto;
+}
+
+.hollandimage {
+  width: 285px;
+  height: auto;
+}
+
+.authorbio {
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.btn-primary {
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: scale(1.1);
+  background-color: rgb(0, 0, 0);
+}
+.navContainer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px;
+}
+
+.navLinks {
+  display: flex;
+  gap: 10px;
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React demo</title>
+    <meta charset="UTF-8">
+  </head>
+
+  <body>
+    <h1>React demo page</h1>
+    <p>this is a react demo page</p>
+    <div id="root"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      function ReactApp() {
+        const [count, setCount] = React.useState(0);
+        const [show, setShow] = React.useState(false);
+        const [big, setBig] = React.useState(false);
+
+        function animateBox() {
+          if (big === true) {
+            setBig(false);
+          } else {
+            setBig(true);
+          }
+        }
+
+        function toggleText() {
+          if (show) {
+            setShow(false);
+          } else {
+            setShow(true);
+          }
+        }
+
+        let boxClass = "box";
+        if (big === true) {
+          boxClass = "box big";
+        }
+
+        let displayText = "";
+        if (show) {
+          displayText = "Keep your eye on the text";
+        }
+
+        function addCount() {
+          setCount(count + 1);
+        }
+
+        function minuscount() {
+          setCount(count - 1);
+        }
+
+        function resetCount() {
+          setCount(0);
+        }
+
+        let clickMessage = "";
+        if (count >= 10) {
+          clickMessage = "You've hit 10 clicks!";
+        }
+
+        return (
+          <div>
+            <h2>1. Counter</h2>
+
+            <p>You clicked {count} times</p>
+
+            <h3>{clickMessage}</h3>
+
+            <button className="button" onClick={addCount}>add</button>
+            <button className="button" onClick={minuscount}>minus</button>
+            <button className="button" onClick={resetCount}>Reset</button>
+
+            <hr />
+
+            <h2>2. Show / Hide</h2>
+
+            <button className="button" onClick={toggleText}>
+              I'm a magic button
+            </button>
+
+            <p>{displayText}</p>
+
+            <hr />
+
+            <h2>3. Animation Toggle</h2>
+
+            <button className="button" onClick={animateBox}>
+              Animate Box
+            </button>
+
+            <div className={boxClass}></div>
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<ReactApp />);
+    </script>
+
+    <style>
+      body {
+        font-family: Arial;
+        text-align: center;
+        padding: 40px;
+      }
+
+      .box {
+        width: 100px;
+        height: 100px;
+        background-color: blue;
+        margin: 20px auto;
+        transition: 0.3s;
+      }
+
+      .big {
+        transform: scale(1.5);
+        background-color: red;
+      }
+
+      .button {
+        margin: 5px;
+      }
+    </style>
+  </body>
+</html>

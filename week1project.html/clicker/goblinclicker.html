@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Goblin Clicker</title>
+
+    <link href="goblin.css" rel="stylesheet">
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      function Clicker() {
+        const [clicks, setClicks] = React.useState(0)
+        const [shopOpen, setShopOpen] = React.useState(false);
+        const [rotating, setRotating] = React.useState(false);
+        const [musicPlaying, setMusicPlaying] = React.useState(false);
+        const [particles, setParticles] = React.useState([]);
+
+        const [clickPower, setClickPower] = React.useState(1);
+
+        const [clickUpgradeBought, setClickUpgradeBought] = React.useState(0);
+        const [clickUpgradeCost, setClickUpgradeCost] = React.useState(10);
+
+        const [bigClickBought, setBigClickBought] = React.useState(0);
+        const [bigClickCost, setBigClickCost] = React.useState(20);
+
+        const [autoClickPower, setAutoClickPower] = React.useState(0);
+        const [autoClickCost, setAutoClickCost] = React.useState(25);
+
+        const [autoBoostBought, setAutoBoostBought] = React.useState(0);
+        const [autoBoostCost, setAutoBoostCost] = React.useState(50);
+
+        const musicRef = React.useRef(null);
+        const goblinSoundRef = React.useRef(null);
+
+        function addClick(event) {
+          goblinSoundRef.current.currentTime = 0;
+          goblinSoundRef.current.play();
+
+          setClicks(function(oldClicks) {
+            return oldClicks + clickPower;
+          });
+
+          const newParticle = {
+            id: Date.now() + Math.random(),
+            x: event.clientX,
+            y: event.clientY,
+            moveX: Math.random() * 200 - 100,
+            moveY: Math.random() * -150 - 50
+          };
+
+          setParticles(function(oldParticles) {
+            return [...oldParticles, newParticle];
+          });
+
+          setTimeout(function() {
+            setParticles(function(oldParticles) {
+              return oldParticles.filter(function(particle) {
+                return particle.id !== newParticle.id;
+              });
+            });
+          }, 800);
+        }
+
+        function toggleShop() {
+          setShopOpen(!shopOpen);
+        }
+
+        function toggleRotate() {
+          setRotating(!rotating);
+        }
+
+        function toggleMusic() {
+          if (musicPlaying === false) {
+            musicRef.current.play();
+            setMusicPlaying(true);
+          } else {
+            musicRef.current.pause();
+            setMusicPlaying(false);
+          }
+        }
+
+        function buyClickUpgrade() {
+          if (clicks >= clickUpgradeCost && clickUpgradeBought < 4) {
+            setClicks(clicks - clickUpgradeCost);
+            setClickPower(clickPower + 1);
+            setClickUpgradeBought(clickUpgradeBought + 1);
+            setClickUpgradeCost(clickUpgradeCost*2);
+          }
+        }
+
+        function buyBigClickUpgrade() {
+          if (clicks >= bigClickCost && bigClickBought < 4) {
+            setClicks(clicks - bigClickCost);
+            setClickPower(clickPower + 5);
+            setBigClickBought(bigClickBought + 1);
+            setBigClickCost(bigClickCost*2);
+          }
+        }
+
+        function buyAutoClickUpgrade() {
+          if (clicks >= autoClickCost) {
+            setClicks(clicks - autoClickCost);
+            setAutoClickPower(autoClickPower + 1);
+            setAutoClickCost(autoClickCost*2);
+          }
+        }
+
+        function buyAutoBoostUpgrade() {
+          if (clicks >= autoBoostCost) {
+            setClicks(clicks - autoBoostCost);
+            setAutoClickPower(autoClickPower + 5);
+            setAutoBoostBought(autoBoostBought + 1);
+            setAutoBoostCost(autoBoostCost*2);
+          }
+        }
+
+        React.useEffect(function () {
+          const timer = setInterval(function () {
+            setClicks(function(oldClicks) {
+              return oldClicks + autoClickPower;
+            });
+          }, 1000);
+
+          return function () {
+            clearInterval(timer);
+          };
+        }, [autoClickPower]);
+
+        return (
+          <div>
+            <audio ref={musicRef} loop>
+              <source src="sounds/music.mp3" type="audio/mpeg" />
+            </audio>
+
+            <audio ref={goblinSoundRef}>
+              <source src="sounds/gobin.mp3" type="audio/mpeg" />
+            </audio>
+
+            <button className="shopButton" onClick={toggleShop}>
+              Shop
+            </button>
+
+            <button className="rotateButton" onClick={toggleRotate}>
+              Rotate
+            </button>
+
+            <button className="musicButton" onClick={toggleMusic}>
+              {musicPlaying ? "Pause Music" : "Play Music"}
+            </button>
+
+            <div className={shopOpen ? "shopSidebar open" : "shopSidebar"}>
+              <button className="testbutton" onClick={buyClickUpgrade}>
+                +1 Click Power
+                <br />
+                Cost: {clickUpgradeCost}
+                <br />
+                Bought: {clickUpgradeBought}/4
+              </button>
+
+              <button className="testbutton" onClick={buyBigClickUpgrade}>
+                +5 Click Power
+                <br />
+                Cost: {bigClickCost}
+                <br />
+                Bought: {bigClickBought}/4
+              </button>
+
+              <button className="testbutton" onClick={buyAutoClickUpgrade}>
+                +1 Auto Click
+                <br />
+                Cost: {autoClickCost}
+                <br />
+                Auto: {autoClickPower}/sec
+              </button>
+
+              <button className="testbutton" onClick={buyAutoBoostUpgrade}>
+                Auto Boost
+                <br />
+                +5 CPS
+                <br />
+                Cost: {autoBoostCost}
+                <br />
+                Bought: {autoBoostBought}
+              </button>
+            </div>
+
+            <div className="clickerContainer">
+              <p className="clicksui">Clicks: {clicks}</p>
+              <p className="smallText">Click Power: {clickPower}</p>
+              <p className="smallText">CPS: {autoClickPower}/sec</p>
+
+              <img
+                className={rotating ? "gobinbutton rotating" : "gobinbutton"}
+                src="images/goblin.png"
+                onClick={addClick}
+              />
+            </div>
+
+            {particles.map(function(particle) {
+              return (
+                <img
+                  key={particle.id}
+                  className="goblinParticle"
+                  src="images/goblin.png"
+                  style={{
+                    left: particle.x + "px",
+                    top: particle.y + "px",
+                    "--moveX": particle.moveX + "px",
+                    "--moveY": particle.moveY + "px"
+                  }}
+                />
+              );
+            })}
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<Clicker />);
+    </script>
+  </body>
+</html>

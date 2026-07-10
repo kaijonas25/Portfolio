@@ -1,0 +1,46 @@
+body{
+    background-color: rgb(42, 102, 4);
+}
+
+.navbar-brand {
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  font-size: 50px;
+}
+
+li{
+  font-size: 75px;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+ol {
+  padding-left: 110px;
+  margin-top: 20px;
+}
+.btn-primary {
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: scale(1.1);
+  background-color: rgb(0, 0, 0);
+}
+
+.navContainer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px;
+}
+
+.navLinks {
+  display: flex;
+  gap: 10px;
+}
+
+.list-container {
+  display: flex;
+  justify-content: center;
+}
+.word:hover{
+  transform: scale(1.1);
+}

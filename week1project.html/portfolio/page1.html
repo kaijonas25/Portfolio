@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Ranking List</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="page1.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <audio id="bgMusic" loop>
+      <source src="sounds/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="imageSection">
+      <img src="images/messi.jpg">
+      <img class="ronaldoimage" src="images/ronaldo.jpg">
+      <img class="hollandimage" src="images/holland.jpg">
+    </div>
+
+    <p style="font-family: 'Times New Roman', Times, serif; font-size: 40px;" class="authorbio">
+      Hi my name is Kai Garcia. I created this site and ranking list at a coding camp in LA.
+      I love the game of soccer and am rooting for Argentina as of 7/6/2026.
+    </p>
+
+    <script type="text/babel">
+      function NavBar() {
+        const [open, setOpen] = React.useState(false);
+        const [imagesShowing, setImagesShowing] = React.useState(true);
+
+        function toggleNavbar() {
+          setOpen(!open);
+        }
+
+        function playMusic() {
+          const music = document.getElementById("bgMusic");
+
+          if (music.muted === false) {
+            music.muted = true;
+          } else {
+            music.muted = false;
+            music.play();
+          }
+        }
+
+        function toggleImages() {
+          const images = document.getElementById("imageSection");
+
+          if (imagesShowing === true) {
+            images.style.display = "none";
+            setImagesShowing(false);
+          } else {
+            images.style.display = "block";
+            setImagesShowing(true);
+          }
+        }
+
+        return (
+          <nav className="navbar navbar-dark bg-dark navContainer">
+            <button onClick={playMusic} className="btn btn-primary">
+              Play Music
+            </button>
+
+            <span className="navbar-brand mb-0 h1">
+              2026 World Cup team ranking list
+            </span>
+
+            <button onClick={toggleNavbar} className="btn btn-primary">
+              Menu
+            </button>
+
+            {open && (
+              <div className="navLinks">
+                <a href="page2.html" className="btn btn-primary">Ranking List</a>
+                <a href="page3.html" className="btn btn-primary">Highlights</a>
+              </div>
+            )}
+
+            <button onClick={toggleImages} className="btn btn-success">
+              Hide / Show Images
+            </button>
+          </nav>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<NavBar />);
+    </script>
+  </body>
+</html>

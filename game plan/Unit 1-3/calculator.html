@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+    <div style="font-size: 200px; text-align: center;" id="final"></div>
+<script>
+
+    let operation=prompt("operation?")
+    let number1=Number(prompt("number1?"));
+    let number2=Number(prompt("number2"));
+    let final=0
+    if (operation == 1) {
+       final=number1+number2
+    }
+    else if (operation == 2) {
+       final=number1-number2
+    }
+    console.log(final)
+    document.getElementById('final').innerHTML = final;
+</script>
+</html>
